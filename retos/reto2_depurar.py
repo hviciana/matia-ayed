@@ -16,9 +16,14 @@ from utiles import escribir_csv, guardar_texto, tabla_texto
 
 def agrupar_variantes(valores, normalizar):
     """Diccionario forma_normalizada -> conjunto de formas originales distintas."""
-    # TODO: Para cada v: clave = normalizar(v). Si la clave no está en grupos, cread un set() vacío;
-    # después añadid v al conjunto de esa clave.
-    return {}
+    grupos = {}
+    for v in valores:
+        clave = normalizar(v)
+        if clave not in grupos:
+            grupos[clave] = set()
+        grupos[clave].add(v)
+    
+    return grupos
 
 
 def parecidas(textos, umbral=0.85):
@@ -26,7 +31,17 @@ def parecidas(textos, umbral=0.85):
     Compara todas las parejas: k(k-1)/2 comparaciones. Devuelve (parejas, comparaciones)."""
     # TODO: Ordenad los textos distintos (sorted(set(textos))) y comparad cada pareja i < j con
     # SequenceMatcher(None, a, b).ratio(). Contad las comparaciones.
-    return [], 0
+    unicos = sorted(set(textos))
+    comparaciones = 0
+    parejas = []
+
+    for i in range(len(unicos)):
+        for j in range(i + 1, len(unicos)):
+            comparaciones += 1
+            r = SequenceMatcher(None, unicos[i], unicos[j]).ratio()
+            if r >= umbral:
+                parejas.append((unicos[i], unicos[j], round(r, 2)))
+    return parejas, comparaciones
 
 
 def pruebas():
