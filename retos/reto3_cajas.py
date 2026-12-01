@@ -16,23 +16,30 @@ from utiles import barras_texto, escribir_csv, guardar_texto, tabla_texto
 
 def construir_indices(materiales):
     """Dos diccionarios: id -> material y código normalizado -> lista de materiales."""
-    # TODO: Dos diccionarios. por_id[id sin espacios] = material.
-    # por_codigo[código normalizado] = LISTA de materiales (para detectar códigos repetidos).
-    return {}, {}
+    por_id = {m["id_material"].strip(): m for m in materiales}
+    por_codigo = {}
+    for m in materiales:
+        c = normalizar_codigo(m["codigo_material"])
+        if c != "":
+            por_codigo.setdefault(c, []).append(m)
+    return por_id, por_codigo
 
 
 def resolver(referencia, por_id, por_codigo):
-    """Devuelve (material o None, motivo). Prueba primero el id y después el código."""
-    # TODO: 1) ¿Está la referencia (sin espacios) en por_id?  2) Si no, buscad su código normalizado en
-    # por_codigo: 1 candidato -> ese material; varios -> ambigua; ninguno -> no existe.
-    return None, "TODO: resolver sin hacer"
+    if referencia.strip() in por_id:
+        return por_id[referencia.strip()], ""
+    c = normalizar_codigo(referencia)
+    if c in por_codigo:
+        if len(por_codigo[c]) == 1:
+            return por_codigo[c][0], ""
+        else:
+            return None, "referencia ambigua: %s" % ", ".join(m["id_material"] for m in por_codigo[c])
+    return None, "referencia no encontrada"
 
-
-def cantidad_valida(texto):
-    """'2' -> True ; '0', '', '-1', 'uno' -> False."""
-    # TODO: Verdadero solo si, sin espacios, son todo cifras y el número es mayor que 0.
+def cantidad_valida(cantidad):
+    if cantidad.strip().isdigit() and int(cantidad.strip()) > 0:
+        return True
     return False
-
 
 def pruebas():
     pruebas_reto2()                              # pruebas de herramienta/normalizar.py
