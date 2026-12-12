@@ -1,14 +1,24 @@
-# Informe de fallos y propuestas de mejora · Grupo N
+# Informe de fallos y propuestas de mejora · Grupo 4
 
 ## 1. Qué hemos analizado
 
 - Carpeta de imágenes:
-- Excel (versión del campus virtual):
-- Fecha y comando ejecutado:
+- Excel (versión del campus virtual): matIA-Data Set.xlsx, hoja «Materiales»
+- Fecha y comando ejecutado: [1/12/2026] · `py -3 retos/reto1_contar.py` con config_local.py
 
 ## 2. Resultados principales
 
 Resumid los resultados de cada reto con los datos reales: solo cifras y tablas resumen (no copiéis filas del Excel del hospital).
+
+# Reto 1 · Recuento de la hoja Materiales (sin depurar)
+
+Registros: 208
+
+| Columna | Valores distintos | Vacíos | Repetidos | Comparaciones (ingenuo) | Pasos (diccionario) |
+|---|---|---|---|---|---|
+| id_material | 208 | 0 | 0 | 64792 | 208 |
+| codigo_material | 206 | 2 | 0 | 64558 | 208 |
+| Descripcion_material_hqsmlg | 79 | 26 | 29 | 26168 | 208 |
 
 ## 3. Fallos encontrados
 
@@ -16,7 +26,7 @@ Un fallo por fila. **Gravedad:** alta (rompe la traza o puede hacer que no se cu
 
 | N.º | Fallo | Evidencia (archivo, código o cifra concreta) | Elementos afectados | Gravedad |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | codigo_material Vacíos | reto1, columna de vacíos | 2 | media |
 
 ## 4. Propuestas de mejora
 
