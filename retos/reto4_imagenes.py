@@ -32,7 +32,34 @@ def analizar_inventario(inventario):
     #   - el resto, ignoradlo
     #   - codigo_de_nombre(base): si es '', anotad el problema; si no, sumad 1 en su diccionario
     # Después, con diferencias de conjuntos: imágenes sin etiqueta y etiquetas sin imagen.
-    return {}, {}, {}, []
+    img = {}
+    eti = {}
+    split = {}
+    problemas = []
+    bases_imagen = set()
+    bases_etiqueta = set()
+    for a in inventario:
+        ext = a["extension"].upper()                      # 'txt' -> 'TXT'
+        if ext in EXT_IMAGEN and a["subcarpeta"] == "images":
+            bases_imagen.add((a["carpeta"], a["base"]))
+            split[a["carpeta"]] = split.get(a["carpeta"], 0) + 1   # solo imágenes
+            destino = img
+        elif ext == "TXT" and a["subcarpeta"] == "labels":
+            bases_etiqueta.add((a["carpeta"], a["base"]))
+            destino = eti
+        else:
+            continue                                      # data.yaml y demás: se ignoran
+        codigo = codigo_de_nombre(a["base"])
+        if codigo == "":
+            problemas.append((a["carpeta"], a["base"], "nombre sin patrón"))
+        else:
+            destino[codigo] = destino.get(codigo, 0) + 1
+    for carpeta, base in sorted(bases_imagen - bases_etiqueta):
+        problemas.append((carpeta, base, "imagen sin etiqueta .txt"))
+    for carpeta, base in sorted(bases_etiqueta - bases_imagen):
+        problemas.append((carpeta, base, "etiqueta sin imagen"))
+    return img, eti, split, problemas
+    
 
 
 def pruebas():
