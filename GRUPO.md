@@ -2,8 +2,8 @@
 
 | Nombre | Usuario de GitHub | Papel en el reto 1 |
 |---|---|---|
-| Hugo | | |
-| Leo | | |
+| Hugo | hviciana | |
+| Leo | leocracksek | |
 | Alfonso Párraga | alpecha | |
 
 Los papeles rotan en cada reto.
