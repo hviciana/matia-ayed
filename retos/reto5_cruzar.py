@@ -17,8 +17,10 @@ from utiles import barras_texto, escribir_csv, guardar_texto, pct, tabla_texto
 
 def cruzar(codigos_tabla, codigos_archivo):
     """Devuelve (en_ambos, solo_tabla, solo_archivos) como listas ordenadas."""
-    # TODO: Con operaciones de conjuntos: & (en los dos) y - (solo en uno). Devolved listas ordenadas.
-    return [], [], []
+    en_ambos = sorted(codigos_tabla & codigos_archivo)
+    solo_tabla = sorted(codigos_tabla - codigos_archivo)
+    solo_archivos = sorted(codigos_archivo - codigos_tabla)
+    return en_ambos, solo_tabla, solo_archivos
 
 
 def pruebas():
